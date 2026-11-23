@@ -68,6 +68,7 @@ nav:
           - DCS World:
               - Set Up DCS: cockpit-manager/user-guide/set-up-dcs.md
               - Cockpit Displays in DCS: cockpit-manager/user-guide/cockpit-displays-in-dcs.md
+              - ATC for DCS (beta): cockpit-manager/user-guide/atc-for-dcs.md
           - Falcon BMS:
               - Set Up Falcon BMS: cockpit-manager/user-guide/set-up-falcon-bms.md
               - Install the Virtual-Joystick Driver: cockpit-manager/user-guide/install-the-virtual-joystick-driver.md
