@@ -84,7 +84,7 @@ The wizard is the same one AIM boards use, minus the network step:
 
 1. **Identity.** Give the board a name.
 2. **Panels.** Pick the panels this board carries.
-3. **Pins.** Assign each switch, lamp and knob to a pin. The wizard offers exactly the pins your board has, using the board's own numbering. See [Pin numbers by board](#pin-numbers-by-board) below. A rotary switch defaults to one analog input through a resistor ladder, which saves a pin per position. See [Resistor Ladder Rotary Switches](resistor-ladder-rotary-switches.md). A pot can be wired as a rotary encoder on two pins instead of an analog input; pick it on the pot's row. Gauge needles, the UHF readouts, the caution panel and the lamp matrix have rows of their own, each covered in its own section below.
+3. **Pins.** Assign each switch, lamp and knob to a pin. The wizard offers exactly the pins your board has, using the board's own numbering. See [Pin numbers by board](#pin-numbers-by-board) below. A rotary switch defaults to one analog input through a resistor ladder, which saves a pin per position. See [Resistor Ladder Rotary Switches](resistor-ladder-rotary-switches.md). A pot can be wired as a rotary encoder on two pins instead of an analog input; pick it on the pot's row. Gauge needles, the UHF readouts, the UHF channel and frequency knobs, magnet coils, the caution panel and the lamp matrix have rows of their own, each covered in its own section below.
 4. **Review.** Click **Save & Upload**. The device starts using the setup right away, with no restart.
 
 The manager keeps your setup and sends it to the board every time it connects, so you can edit it later whether or not the board is plugged in.
@@ -109,6 +109,7 @@ The board's inputs use built-in pull-ups, so every switch closes to ground.
 | MAX7219 (UHF readouts, caution panel, lamp matrix) | DIN, CLK and LOAD to the three assigned pins, VCC to 5 V, GND to GND. On a 3.3 V board (Pico, Teensy, ESP32), run DIN, CLK and LOAD through a 74AHCT125 level shifter |
 | TM1637 module | CLK to the clock pin the modules share, DIO to the readout's own data pin, VCC and GND to the board's own supply |
 | Panel backlight | Assigned pin to the gate of a logic-level N-channel MOSFET, with a 10 kΩ resistor from the gate to GND. The MOSFET's source to GND, its drain to the backlight's negative side, and the backlight's positive side to its own supply. Join that supply's ground to the board's GND |
+| Magnet coil | Through a MOSFET, never straight from the pin. See [Magnet coils](#magnet-coils) below |
 
 A board pin can light an LED. It cannot drive a 12 V lamp, a relay or a motor. Anything bigger than an LED needs a driver between the pin and the load. The one exception is the X27.168 gauge stepper, which is made to run straight from the pins of a 5 V Arduino.
 
@@ -178,6 +179,20 @@ TM1637 modules need board firmware 1.5.0 or newer.
 
 ---
 
+## UHF channel and frequency knobs
+
+The F-16C UHF panel's CHAN knob has 20 positions, 100 MHz has 3 (2, 3 and A), 10 MHz, 1 MHz and 0.1 MHz have 10 each, and 25 kHz has 4. The real knobs are rotary switches, but most builders use rotary encoders because of the cost, so an encoder is the default. Each knob's row in the **Pins** step offers three wirings:
+
+| Wiring | Pins | How it works |
+|---|---|---|
+| **Rotary encoder, two pins** (the default) | 2 | Common to GND, A and B to the two pins. Each click moves the knob one position, and it stops at the first and last position, as the knob does in DCS. If it turns the wrong way, swap its two pins |
+| **Rotary switch, resistor ladder on one analog input** | 1 analog input | The real rotary switch on a ladder. Calibrate its positions from Console Panels after the upload. See [Resistor Ladder Rotary Switches](resistor-ladder-rotary-switches.md) |
+| **Rotary switch, one pin per position** | One per position: 20 for CHAN | The real rotary switch, common to GND and each position to a pin of its own |
+
+Before Cockpit Manager 2.10.5, these knobs went to the board as switches instead of encoders and barely worked. If your board was set up before 2.10.5, open it with **Edit setup** and click **Save & Upload** once.
+
+---
+
 ## Lamps on a MAX7219
 
 On an Arduino, Teensy or Pico, a MAX7219 can light lamps from three pins instead of one pin each. Use it for the caution panel, or as a lamp matrix for any other lamps. ESP32 boards don't offer either. Each LED goes anode to a segment line and cathode to a digit line, with no resistor of its own: the chip's current-setting resistor (RSET) sets the current for all of them. The exported pinout lists the digit and segment line for every lamp.
@@ -195,6 +210,21 @@ Any other lamp on the board's panels can sit on the lamp matrix: a single lamp, 
 3. Pick a spot for each lamp: a digit line and a segment line, such as **DIG0 DP** or **DIG3 A**. With chained chips the spot names the chip too, such as **Chip 2, DIG0 A**. Chip 1 is the one wired to the board.
 
 A spot used by two lamps turns red, and the wizard won't finish until one of them moves. **Auto-assign** gives the matrix its pins first and then places the lamps in order. **Fill blanks** places only the lamps that have no spot yet.
+
+---
+
+## Magnet coils
+
+Some switches are held in place by a magnet until the aircraft lets them go: on the F-16C, JFS, AP PITCH, PARK BRAKE and FLCS BIT, and on the F/A-18C, APU, ENG CRANK, HOOK BYPASS and LTD/R. If your switch has a coil that holds it, the manager can drive the coil.
+
+In the **Pins** step, each of these switches has a **Magnet coil** row, with an output for every position the magnet holds. JFS has two, START 1 and START 2. The output is on while DCS holds the switch there and off when DCS lets it go, so the lever drops back by itself.
+
+- It needs **Magnetic-hold simulation** switched on in [Settings](settings.md).
+- It works with DCS only for now.
+- Every coil lets go when the mission stops, when you switch to BMS, and when the manager closes.
+- A coil needs a pin of its own. It can't sit on the lamp matrix.
+
+Wire each output through a MOSFET, never straight from the pin to the coil. The pin goes to the gate of a logic-level N-channel MOSFET, with a 10 kΩ resistor from the gate to GND. The MOSFET's source goes to GND and its drain to one side of the coil. The coil's other side goes to its supply. Put a diode such as a 1N5819 across the coil, its striped end on the supply side, to catch the kick when the coil switches off. Join that supply's ground to the board's GND. A relay coil wires the same way.
 
 ---
 

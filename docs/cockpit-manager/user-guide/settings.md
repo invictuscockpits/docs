@@ -28,6 +28,8 @@ How long a spring-loaded toggle stays active before releasing. Applies to toggle
 
 Some switches in the real F-16 latch magnetically and stay in their active position until released by the aircraft's systems. When this is on, switches like JFS START and AP PITCH hold in their engaged position in the manager until DCS signals them to release. Turn off if you want the manager to spring back immediately regardless of sim state.
 
+It also drives the **Magnet coil** outputs: while it is off, no coil turns on. See [Magnet coils](open-hardware.md#magnet-coils).
+
 ---
 
 ## Simulator

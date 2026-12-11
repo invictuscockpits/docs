@@ -138,6 +138,10 @@ Starts the APU. The switch is held electrically in ON and drops back to OFF abou
 **ON:** Starts the APU.
 **OFF:** Shuts the APU down.
 
+**APU COIL** · Magnet coil · output
+
+The magnet that holds the APU switch at ON. The output is on while the sim holds the switch there: wire it to the coil's MOSFET gate.
+
 **APU READY** · Lamp · output
 
 Green light: the APU is running and ready to crank an engine.
@@ -148,6 +152,10 @@ Sends APU air to one engine's starter. Held electrically, it returns to OFF by i
 **LEFT:** Cranks the left engine.
 **OFF:** No engine cranking.
 **RIGHT:** Cranks the right engine. Starting the right engine first gives brake pressure.
+
+**ENG CRANK COILS** · Magnet coil · output
+
+The magnets that hold the ENG CRANK switch at LEFT and RIGHT. Each output is on while the sim holds the switch at its end: wire it to that coil's MOSFET gate.
 
 ### FCS
 
@@ -412,6 +420,10 @@ The light on the nose gear. It only comes on with the gear handle down and the g
 Sets how the AOA indexer behaves with the hook up. Held in FIELD by a solenoid; it drops to CARRIER when the hook comes down or power is removed.
 **FIELD:** Indexer lights stay steady with the hook up.
 **CARRIER:** Indexer lights flash if the hook is up.
+
+**HOOK BYPASS COIL** · Magnet coil · output
+
+The magnet that holds the HOOK BYPASS switch at FIELD. The output is on while the sim holds the switch there: wire it to the coil's MOSFET gate.
 
 ### SELECTIVE JETTISON
 
@@ -1934,6 +1946,10 @@ Targeting pod power.
 Lever-locked laser switch. Held in ARM by a magnet when everything else is ready.
 **ARM:** Laser can fire.
 **SAFE:** Laser blocked.
+
+**LTD/R COIL** · Magnet coil · output
+
+The magnet that holds the LTD/R switch at ARM. The output is on while the sim holds the switch there: wire it to the coil's MOSFET gate.
 
 **LST/NFLR** · 2-position toggle · 1 pin
 

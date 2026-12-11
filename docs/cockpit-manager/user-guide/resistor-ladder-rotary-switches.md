@@ -52,6 +52,8 @@ The exact resistor value does not matter, and neither does which end you call po
 
 In the setup wizard's **Pins** step, every rotary switch offers a wiring choice on its row: **One pin per position** or **One analog input**. On an Open Hardware board with analog inputs, one analog input is the default. On an AIM board, one pin per position is the default; change the choice to **One analog input**.
 
+The F-16C UHF panel's CHAN and frequency knobs have three choices instead, with a rotary encoder as the default: pick **Rotary switch, resistor ladder on one analog input** for a ladder. See [UHF channel and frequency knobs](open-hardware.md#uhf-channel-and-frequency-knobs).
+
 Then pick the input the common is wired to: a P channel on a Sidewinder, or the analog pin by its printed name on an Open Hardware board.
 
 ![The Pins step with a rotary switch set to one analog input](images/ladder-wizard-wiring.png)
